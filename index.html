@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahmoud Awadallah - UI/UX Product Designer</title>
+<meta name="description" content="Arabic-first product design: healthcare, property management, ride-hailing and marketplaces.">
+<link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#0b0910}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.instinctFile={initialRoute:'/',route:function(){return '/'},asset:function(a){return a}};
+(function(){
+function get(p,n){var r=[];for(var i=0;i<n;i++){r.push(fetch('parts/'+p+(i<10?'0':'')+i+'.txt').then(function(x){return x.text()}))}return Promise.all(r).then(function(a){return a.join('')})}
+Promise.all([get('c',4),get('j',15)]).then(function(v){
+var st=document.createElement('style');st.textContent=v[0];document.head.appendChild(st);
+var sc=document.createElement('script');sc.textContent=v[1];document.body.appendChild(sc);
+});
+})();
+</script>
+</body>
+</html>
