@@ -6,10 +6,13 @@
 <style>html,body{background:#07070b;margin:0}.hy .ba-hero-copy,.hy .ba-photo,.hy .ba-tile{animation:none!important}</style>
 <link rel="stylesheet" href="style.min.css">
 <script>
-(function(){var P='',uri={},res={},io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target)}})},{rootMargin:'600px 0px'});
+(function(){var P='',uri={},res={},pend=[],tk=0;
 function fetchURI(n){return uri[n]||(uri[n]=fetch(P+'img/'+n+'.b64').then(function(r){return r.text()}).then(function(t){var u='data:image/webp;base64,'+t.trim();res[n]=u;return u}))}
 function load(img){var n=img.getAttribute('data-k');fetchURI(n).then(function(u){img.src=u})}
-function prep(img){var s=img.getAttribute('src');if(!s||s.indexOf('img:')!==0)return;var n=s.slice(4);img.setAttribute('data-k',n);img.removeAttribute('src');img.removeAttribute('loading');if(res[n]){img.src=res[n];return}io.observe(img)}
+function prep(img){var s=img.getAttribute('src');if(!s||s.indexOf('img:')!==0)return;var n=s.slice(4);img.setAttribute('data-k',n);img.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';img.removeAttribute('loading');if(res[n]){img.src=res[n];return}pend.push(img);sched()}
+function chk(){tk=0;var H=window.innerHeight+700;pend=pend.filter(function(im){if(!im.isConnected)return false;var r=(im.parentElement||im).getBoundingClientRect();if(r.bottom>-700&&r.top<H){load(im);return false}return true})}
+function sched(){if(!tk){tk=1;requestAnimationFrame(chk)}}
+addEventListener('scroll',sched,true);addEventListener('resize',sched);setInterval(function(){if(pend.length)sched()},500);
 function scan(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')prep(n);else if(n.querySelectorAll){var l=n.querySelectorAll('img');for(var i=0;i<l.length;i++)prep(l[i])}}
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan);if(m.type==='attributes'&&m.target.tagName==='IMG')prep(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
 window.__scan=function(){scan(document.body)};
